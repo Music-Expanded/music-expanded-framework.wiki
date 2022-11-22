@@ -1,13 +1,11 @@
-# How do I make a Music Expanded theme?
-
-## Examples
+# Examples
 - [Music Expanded Core](https://github.com/Music-Expanded/music-expanded-core)
   - A collection of three themes, each in their own folder for ease of use.
 
-## Guide
+# Guide
 At the bare minimum a theme requires at least two tracks. Music Expanded will not play the same track twice (which apparently was vanilla behavior as well).
 
-### Step 1: Adding TrackDefs
+## Step 1: Adding TrackDefs
 `ExampleMod/Defs/Tracks.xml`
 ```xml
 <Defs>
@@ -25,7 +23,7 @@ At the bare minimum a theme requires at least two tracks. Music Expanded will no
 ```
 The `label` is used when the "now playing" feature is enabled, so let's ensure that's pretty. `clipPath` is used to locate the file for the audio. As with all RimWorld sounds, this should be located within the `Sounds` folder of the mod, so `ExampleMod/Sounds/ExampleMod/CoolSong.mp3` in this case.
 
-### Step 2: Adding the ThemeDef
+## Step 2: Adding the ThemeDef
 Next, we can create the Theme and associate it with those tracks.
 
 `ExampleMod/Defs/Theme.xml`
@@ -44,7 +42,7 @@ Next, we can create the Theme and associate it with those tracks.
 </Defs>
 ```
 
-### Step 3: You're Done! Mostly.
+## Step 3: You're Done! Mostly.
 Badabing bada done. Load up your mod, with Music Expanded Framework as well, of course. In the mod settings for Music Expanded, you should find your theme! 
 
 That's the bare minimum though. Let's get fancy. Want to replace the starting guitar riff sound? Let's add a sound def that'll replace it.
@@ -92,7 +90,7 @@ The `MusicExpanded.ModExtension.ReplacesSounds` field is what drives this featur
 
 And there you are! When you start a new scenario, the guitar riff should be replaced by whatever your sounddef has.
 
-### Step 4: Adding a Cue to a Track
+## Step 4: Adding a Cue to a Track
 Music Expanded adds the feature to play specific tracks during specific situations. Is your name Daniel? Good news so is mine, here, let's add a cool theme song when you start a colonist named `Daniel`. In the `ExampleMod/Defs/Tracks.xml` file, let's add this def.
 ```xml
 <MusicExpanded.TrackDef>
