@@ -1,12 +1,13 @@
 # Description
 TrackDef is a subclass of SongDef, so you can expect it to support all the same fields that SongDef does.
 
-# Important fields
-- `label` is used for the "Now Playing" feature and should be used to show information about the track's title.
-- `vanillaLogic` is a boolean, used to decide if vanilla logic should be used when checking if the track is appropriate to play at the time. This is useful if you want to utilize `allowedSeasons` or other checks from the SongDef fields. If false, we assume the track is always appropriate.
-- `cue` can be any of the cue enums. This is used by events and triggers that can play a cue'd track. For example, `MainMenu` cue is triggered on the main menu, and plays when the game starts. If you have multiple tracks with the `MainMenu` cue, one will be selected at random.
-- `cueData` is a special field, used for specific cues, such as `HasNamedColonist` to specify what name. See the HasNamedColonist Example below
-- `allowedBiomes` is a list field, similar to SongDef's `allowedSeasons`, which can take any BiomeDef, which'll allow the mod to play the track only when the map is one the specified biomes.
+# Fields
+| Type | Field | Default |Description of Use
+| - | - | - | -
+| `string` | `label` |  | Used as the track's title when Now Playing is enabled.
+| `Cue` | `cue` | `Cue.None` | When a track is associated with a Cue, it only plays during specified events that trigger it. This is used for battle tracks, menu and credits, as well as secret songs and the likes. More information in [Cues](#cues) below.
+| `List<BiomeDef>` | `allowedBiomes` | | Restricts this track to only play when the current map is in the allowed Biomes. Similar to SongDef's `allowedSeasons` feature. 
+| `bool` | `vanillaLogic` | `false` | if `true`, uses vanilla's `AppropriateNow` logic to figure out if a track should be played, without this, a track not associated with a `Cue` will be considered "appropriate"
 
 ## Example
 ```xml
