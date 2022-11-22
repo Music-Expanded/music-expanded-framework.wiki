@@ -1,8 +1,6 @@
 # Examples
-- [Vanilla Event Patches](/Patches/VanillaEvents.xml)
+- [Vanilla Event Patches](https://github.com/Music-Expanded/music-expanded-framework/blob/main/Patches/VanillaEvents.xml)
     - Here, we patch vanilla events to call specific cues.
-- [VEF Events](/Patches/VEFEvents.xml)
-    - Here, we conditionally patch a Vanilla Events Expanded event.
 # Guide
 ## Step 1:
 Let's say you have an arbitrary `IncidentDef`. Defined in your mod.
